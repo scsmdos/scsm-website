@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://scsmdos.in/sitemap.xml

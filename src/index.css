@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* Security & UI Protections */
+* {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none; /* Block Text Selection */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* Allow selection in form inputs only */
+input, textarea, select {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+}
+
+img {
+    -webkit-user-drag: none; /* Block Image Dragging */
+    user-drag: none;
+    pointer-events: none; /* Optional: prevents clicks on images too */
+}
+/* Re-enable pointer events for interactive elements if needed, but keeping simple for security */
+button, a {
+    pointer-events: auto;
+}
+img.interactive {
+    pointer-events: auto;
+}
+
+@keyframes vertical-scroll {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-50%);
+    }
+}
+
+.animate-vertical-scroll {
+    animation: vertical-scroll 10s linear infinite;
+}
+
+.animate-vertical-scroll:hover {
+    animation-play-state: paused;
+}
+
+@keyframes horizontal-scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-horizontal-scroll {
+    animation: horizontal-scroll 40s linear infinite;
+}
+
+.animate-horizontal-scroll:hover {
+    animation-play-state: paused;
+}
+
+@keyframes ring-pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.3);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+
+.animate-ring {
+    animation: ring-pulse 2s ease-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes blob {
+
+    0%,
+    100% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+
+    50% {
+        border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    }
+}
+
+.animate-blob {
+    animation: blob 8s ease-in-out infinite;
+}
